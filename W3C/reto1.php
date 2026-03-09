@@ -1,9 +1,10 @@
 <?php
 session_start();
 $error = isset($_SESSION["error_reto1"]) ? $_SESSION["error_reto1"] : "";
+$sonido = isset($_SESSION["sonido_reto1"]) ? $_SESSION["sonido_reto1"] : "";
 $_SESSION["error_reto1"] = "";
+$_SESSION["sonido_reto1"] = "";
 ?>
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -11,12 +12,13 @@ $_SESSION["error_reto1"] = "";
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Escape Room Batman – Reto 1</title>
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
-    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="icon" type="image/png" href="img/favicon.png">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
     <div id="cabecera">
+        <img src="./img/favicon.png" alt="Logo Batman" class="logo-batman">
         <div class="titulo-site">ESCAPE ROOM BATMAN</div>
         <div class="estado">Reto 1 de 4</div>
     </div>
@@ -49,109 +51,74 @@ $_SESSION["error_reto1"] = "";
             <div class="error-terminal"><?php echo htmlspecialchars($error); ?></div>
         <?php } ?>
 
-        <form method="POST" action="proc/proc_reto1.php">
+        <form method="POST" action="proc/proc_reto1.php" id="form-reto1">
 
             <span class="pregunta-label">¿Qué criatura soy?</span>
+            <?php /* Respuesta correcta: Murciélago */ ?>
             <div class="opciones-grid">
                 <label class="opcion">
                     <input type="radio" name="respuesta1" value="aguila">
-                    <div class="opcion-contenido">
-                        <span class="opcion-letra">A</span>
-                        <span class="opcion-texto">Águila</span>
-                    </div>
+                    <span class="opcion-contenido"><span class="opcion-letra">A</span><span class="opcion-texto">Águila</span></span>
                 </label>
                 <label class="opcion">
                     <input type="radio" name="respuesta1" value="dragon">
-                    <div class="opcion-contenido">
-                        <span class="opcion-letra">B</span>
-                        <span class="opcion-texto">Dragón</span>
-                    </div>
+                    <span class="opcion-contenido"><span class="opcion-letra">B</span><span class="opcion-texto">Dragón</span></span>
                 </label>
                 <label class="opcion">
                     <input type="radio" name="respuesta1" value="murcielago">
-                    <div class="opcion-contenido">
-                        <span class="opcion-letra">C</span>
-                        <span class="opcion-texto">Murciélago</span>
-                    </div>
+                    <span class="opcion-contenido"><span class="opcion-letra">C</span><span class="opcion-texto">Murciélago</span></span>
                 </label>
                 <label class="opcion">
                     <input type="radio" name="respuesta1" value="fantasma">
-                    <div class="opcion-contenido">
-                        <span class="opcion-letra">D</span>
-                        <span class="opcion-texto">Fantasma</span>
-                    </div>
+                    <span class="opcion-contenido"><span class="opcion-letra">D</span><span class="opcion-texto">Fantasma</span></span>
                 </label>
             </div>
 
-            <span class="pregunta-label">¿Cuándo sale a cazar?</span>
-            <div class="opciones-grid">
-                <label class="opcion">
-                    <input type="radio" name="respuesta2" value="dia">
-                    <div class="opcion-contenido">
-                        <span class="opcion-letra">A</span>
-                        <span class="opcion-texto">De día</span>
-                    </div>
-                </label>
-                <label class="opcion">
+            <span class="pregunta-label">¿Sale a cazar de noche?</span>
+            <?php /* Respuesta correcta: Verdadero */ ?>
+            <div class="opciones-grid opciones-grid--dos">
+                <label class="opcion opcion--vf">
                     <input type="radio" name="respuesta2" value="noche">
-                    <div class="opcion-contenido">
-                        <span class="opcion-letra">B</span>
-                        <span class="opcion-texto">De noche</span>
-                    </div>
+                    <span class="opcion-contenido opcion-contenido--vf opcion-contenido--verdadero">
+                        <span class="vf-icono">✅</span>
+                        <span class="opcion-texto">Verdadero</span>
+                    </span>
                 </label>
-                <label class="opcion">
-                    <input type="radio" name="respuesta2" value="tarde">
-                    <div class="opcion-contenido">
-                        <span class="opcion-letra">C</span>
-                        <span class="opcion-texto">Al atardecer</span>
-                    </div>
-                </label>
-                <label class="opcion">
-                    <input type="radio" name="respuesta2" value="siempre">
-                    <div class="opcion-contenido">
-                        <span class="opcion-letra">D</span>
-                        <span class="opcion-texto">Siempre</span>
-                    </div>
+                <label class="opcion opcion--vf">
+                    <input type="radio" name="respuesta2" value="dia">
+                    <span class="opcion-contenido opcion-contenido--vf opcion-contenido--falso">
+                        <span class="vf-icono">❌</span>
+                        <span class="opcion-texto">Falso</span>
+                    </span>
                 </label>
             </div>
 
             <span class="pregunta-label">¿En qué ciudad vive?</span>
-            <div class="opciones-grid">
-                <label class="opcion">
-                    <input type="radio" name="respuesta3" value="metropolis">
-                    <div class="opcion-contenido">
-                        <span class="opcion-letra">A</span>
-                        <span class="opcion-texto">Metrópolis</span>
-                    </div>
-                </label>
-                <label class="opcion">
-                    <input type="radio" name="respuesta3" value="nueva york">
-                    <div class="opcion-contenido">
-                        <span class="opcion-letra">B</span>
-                        <span class="opcion-texto">Nueva York</span>
-                    </div>
-                </label>
-                <label class="opcion">
-                    <input type="radio" name="respuesta3" value="central city">
-                    <div class="opcion-contenido">
-                        <span class="opcion-letra">C</span>
-                        <span class="opcion-texto">Central City</span>
-                    </div>
-                </label>
-                <label class="opcion">
-                    <input type="radio" name="respuesta3" value="gotham">
-                    <div class="opcion-contenido">
-                        <span class="opcion-letra">D</span>
-                        <span class="opcion-texto">Gotham</span>
-                    </div>
-                </label>
+            <?php /* Respuesta correcta: Gotham */ ?>
+            <div class="select-wrapper">
+                <select name="respuesta3" class="select-custom">
+                    <option value="">-- Elige la ciudad --</option>
+                    <option value="metropolis">Metrópolis</option>
+                    <option value="nueva york">Nueva York</option>
+                    <option value="central city">Central City</option>
+                    <option value="gotham">Gotham</option>
+                </select>
+                <span class="select-arrow">▼</span>
             </div>
 
             <button type="submit" class="boton-enviar">ENVIAR RESPUESTA</button>
 
         </form>
 
-    </div>
+        <script src="validacion.js"></script>
+        <?php if ($sonido == "incorrecto"): ?>
+        <audio id="sfx" src="audio/incorrecto.mp3" preload="auto"></audio>
+        <script>document.addEventListener("DOMContentLoaded",function(){document.getElementById("sfx").play();});</script>
+        <?php elseif ($sonido == "correcto"): ?>
+        <audio id="sfx" src="audio/correcto.mp3" preload="auto"></audio>
+        <script>document.addEventListener("DOMContentLoaded",function(){document.getElementById("sfx").play();});</script>
+        <?php endif; ?>
 
+    </div>
 </body>
 </html>

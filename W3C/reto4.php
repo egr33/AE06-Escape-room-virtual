@@ -2,9 +2,10 @@
 session_start();
 if (!isset($_SESSION["reto3"])) { header("Location: reto3.php"); exit(); }
 $error = isset($_SESSION["error_reto4"]) ? $_SESSION["error_reto4"] : "";
+$sonido = isset($_SESSION["sonido_reto4"]) ? $_SESSION["sonido_reto4"] : "";
 $_SESSION["error_reto4"] = "";
+$_SESSION["sonido_reto4"] = "";
 ?>
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -12,12 +13,13 @@ $_SESSION["error_reto4"] = "";
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Escape Room Batman – Reto Final</title>
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
-    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="icon" type="image/png" href="img/favicon.png">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
     <div id="cabecera">
+        <img src="./img/favicon.png" alt="Logo Batman" class="logo-batman">
         <div class="titulo-site">ESCAPE ROOM BATMAN</div>
         <div class="estado">Reto 4 de 4</div>
     </div>
@@ -53,77 +55,49 @@ $_SESSION["error_reto4"] = "";
             <div class="error-terminal"><?php echo htmlspecialchars($error); ?></div>
         <?php } ?>
 
-        <form method="POST" action="proc/proc_reto4.php">
+        <form method="POST" action="proc/proc_reto4.php" id="form-reto4">
 
             <span class="pregunta-label">¿Cómo se llama la bestia de metal?</span>
+            <?php /* Respuesta correcta: Batmóvil */ ?>
             <div class="opciones-grid">
                 <label class="opcion">
                     <input type="radio" name="respuesta1" value="batwing">
-                    <div class="opcion-contenido">
-                        <span class="opcion-letra">A</span>
-                        <span class="opcion-texto">Batwing</span>
-                    </div>
+                    <span class="opcion-contenido"><span class="opcion-letra">A</span><span class="opcion-texto">Batwing</span></span>
                 </label>
                 <label class="opcion">
                     <input type="radio" name="respuesta1" value="batmovil">
-                    <div class="opcion-contenido">
-                        <span class="opcion-letra">B</span>
-                        <span class="opcion-texto">Batmóvil</span>
-                    </div>
+                    <span class="opcion-contenido"><span class="opcion-letra">B</span><span class="opcion-texto">Batmóvil</span></span>
                 </label>
                 <label class="opcion">
                     <input type="radio" name="respuesta1" value="tumbler">
-                    <div class="opcion-contenido">
-                        <span class="opcion-letra">C</span>
-                        <span class="opcion-texto">Tumbler</span>
-                    </div>
+                    <span class="opcion-contenido"><span class="opcion-letra">C</span><span class="opcion-texto">Tumbler</span></span>
                 </label>
                 <label class="opcion">
                     <input type="radio" name="respuesta1" value="batbike">
-                    <div class="opcion-contenido">
-                        <span class="opcion-letra">D</span>
-                        <span class="opcion-texto">Batbike</span>
-                    </div>
+                    <span class="opcion-contenido"><span class="opcion-letra">D</span><span class="opcion-texto">Batbike</span></span>
                 </label>
             </div>
 
             <span class="pregunta-label">¿Cómo se llama el nido secreto?</span>
-            <div class="opciones-grid">
-                <label class="opcion">
-                    <input type="radio" name="respuesta2" value="batcueva">
-                    <div class="opcion-contenido">
-                        <span class="opcion-letra">A</span>
-                        <span class="opcion-texto">Batcueva</span>
-                    </div>
-                </label>
-                <label class="opcion">
-                    <input type="radio" name="respuesta2" value="mansion">
-                    <div class="opcion-contenido">
-                        <span class="opcion-letra">B</span>
-                        <span class="opcion-texto">Mansión Wayne</span>
-                    </div>
-                </label>
-                <label class="opcion">
-                    <input type="radio" name="respuesta2" value="torre">
-                    <div class="opcion-contenido">
-                        <span class="opcion-letra">C</span>
-                        <span class="opcion-texto">Torre de los Héroes</span>
-                    </div>
-                </label>
-                <label class="opcion">
-                    <input type="radio" name="respuesta2" value="fortaleza">
-                    <div class="opcion-contenido">
-                        <span class="opcion-letra">D</span>
-                        <span class="opcion-texto">Fortaleza de la Soledad</span>
-                    </div>
-                </label>
+            <?php /* Respuesta correcta: Batcueva */ ?>
+            <div class="input-texto-wrapper">
+                <input type="text" name="respuesta2" class="input-texto" placeholder="Escribe el nombre aquí..." autocomplete="off" spellcheck="false">
+                <span class="input-cursor">_</span>
             </div>
 
             <button type="submit" class="boton-enviar">ENVIAR RESPUESTA FINAL</button>
 
         </form>
 
-    </div>
+        <script src="validacion.js"></script>
+        <?php if ($sonido == "incorrecto"): ?>
+        <audio id="sfx" src="audio/incorrecto.mp3" preload="auto"></audio>
+        <script>document.addEventListener("DOMContentLoaded",function(){document.getElementById("sfx").play();});</script>
+        <?php elseif ($sonido == "correcto"): ?>
+        <audio id="sfx" src="audio/correcto.mp3" preload="auto"></audio>
+        <script>document.addEventListener("DOMContentLoaded",function(){document.getElementById("sfx").play();});</script>
+        <?php endif; ?>
 
+    </div>
 </body>
 </html>

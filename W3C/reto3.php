@@ -2,9 +2,10 @@
 session_start();
 if (!isset($_SESSION["reto2"])) { header("Location: reto2.php"); exit(); }
 $error = isset($_SESSION["error_reto3"]) ? $_SESSION["error_reto3"] : "";
+$sonido = isset($_SESSION["sonido_reto3"]) ? $_SESSION["sonido_reto3"] : "";
 $_SESSION["error_reto3"] = "";
+$_SESSION["sonido_reto3"] = "";
 ?>
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -12,12 +13,13 @@ $_SESSION["error_reto3"] = "";
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Escape Room Batman – Reto 3</title>
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
-    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="icon" type="image/png" href="img/favicon.png">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
     <div id="cabecera">
+        <img src="./img/favicon.png" alt="Logo Batman" class="logo-batman">
         <div class="titulo-site">ESCAPE ROOM BATMAN</div>
         <div class="estado">Reto 3 de 4</div>
     </div>
@@ -52,101 +54,54 @@ $_SESSION["error_reto3"] = "";
             <div class="error-terminal"><?php echo htmlspecialchars($error); ?></div>
         <?php } ?>
 
-        <form method="POST" action="proc/proc_reto3.php">
+        <form method="POST" action="proc/proc_reto3.php" id="form-reto3">
 
             <span class="pregunta-label">¿Quién se esconde detrás de la máscara?</span>
+            <?php /* Respuesta correcta: Bruce Wayne */ ?>
             <div class="opciones-grid">
                 <label class="opcion">
                     <input type="radio" name="respuesta1" value="clark kent">
-                    <div class="opcion-contenido">
-                        <span class="opcion-letra">A</span>
-                        <span class="opcion-texto">Clark Kent</span>
-                    </div>
+                    <span class="opcion-contenido"><span class="opcion-letra">A</span><span class="opcion-texto">Clark Kent</span></span>
                 </label>
                 <label class="opcion">
                     <input type="radio" name="respuesta1" value="tony stark">
-                    <div class="opcion-contenido">
-                        <span class="opcion-letra">B</span>
-                        <span class="opcion-texto">Tony Stark</span>
-                    </div>
+                    <span class="opcion-contenido"><span class="opcion-letra">B</span><span class="opcion-texto">Tony Stark</span></span>
                 </label>
                 <label class="opcion">
                     <input type="radio" name="respuesta1" value="peter parker">
-                    <div class="opcion-contenido">
-                        <span class="opcion-letra">C</span>
-                        <span class="opcion-texto">Peter Parker</span>
-                    </div>
+                    <span class="opcion-contenido"><span class="opcion-letra">C</span><span class="opcion-texto">Peter Parker</span></span>
                 </label>
                 <label class="opcion">
                     <input type="radio" name="respuesta1" value="bruce wayne">
-                    <div class="opcion-contenido">
-                        <span class="opcion-letra">D</span>
-                        <span class="opcion-texto">Bruce Wayne</span>
-                    </div>
+                    <span class="opcion-contenido"><span class="opcion-letra">D</span><span class="opcion-texto">Bruce Wayne</span></span>
                 </label>
             </div>
 
             <span class="pregunta-label">¿Quién le limpia la sangre de la ropa?</span>
-            <div class="opciones-grid">
-                <label class="opcion">
-                    <input type="radio" name="respuesta2" value="alfred">
-                    <div class="opcion-contenido">
-                        <span class="opcion-letra">A</span>
-                        <span class="opcion-texto">Alfred</span>
-                    </div>
-                </label>
-                <label class="opcion">
-                    <input type="radio" name="respuesta2" value="james">
-                    <div class="opcion-contenido">
-                        <span class="opcion-letra">B</span>
-                        <span class="opcion-texto">James</span>
-                    </div>
-                </label>
-                <label class="opcion">
-                    <input type="radio" name="respuesta2" value="harold">
-                    <div class="opcion-contenido">
-                        <span class="opcion-letra">C</span>
-                        <span class="opcion-texto">Harold</span>
-                    </div>
-                </label>
-                <label class="opcion">
-                    <input type="radio" name="respuesta2" value="thomas">
-                    <div class="opcion-contenido">
-                        <span class="opcion-letra">D</span>
-                        <span class="opcion-texto">Thomas</span>
-                    </div>
-                </label>
+            <?php /* Respuesta correcta: Alfred */ ?>
+            <div class="input-texto-wrapper">
+                <input type="text" name="respuesta2" class="input-texto" placeholder="Escribe el nombre aquí..." autocomplete="off" spellcheck="false">
+                <span class="input-cursor">_</span>
             </div>
 
             <span class="pregunta-label">¿A quién arrastra a la oscuridad?</span>
+            <?php /* Respuesta correcta: Robin */ ?>
             <div class="opciones-grid">
                 <label class="opcion">
                     <input type="radio" name="respuesta3" value="flash">
-                    <div class="opcion-contenido">
-                        <span class="opcion-letra">A</span>
-                        <span class="opcion-texto">Flash</span>
-                    </div>
+                    <span class="opcion-contenido"><span class="opcion-letra">A</span><span class="opcion-texto">Flash</span></span>
                 </label>
                 <label class="opcion">
                     <input type="radio" name="respuesta3" value="aquaman">
-                    <div class="opcion-contenido">
-                        <span class="opcion-letra">B</span>
-                        <span class="opcion-texto">Aquaman</span>
-                    </div>
+                    <span class="opcion-contenido"><span class="opcion-letra">B</span><span class="opcion-texto">Aquaman</span></span>
                 </label>
                 <label class="opcion">
                     <input type="radio" name="respuesta3" value="robin">
-                    <div class="opcion-contenido">
-                        <span class="opcion-letra">C</span>
-                        <span class="opcion-texto">Robin</span>
-                    </div>
+                    <span class="opcion-contenido"><span class="opcion-letra">C</span><span class="opcion-texto">Robin</span></span>
                 </label>
                 <label class="opcion">
                     <input type="radio" name="respuesta3" value="nightwing">
-                    <div class="opcion-contenido">
-                        <span class="opcion-letra">D</span>
-                        <span class="opcion-texto">Nightwing</span>
-                    </div>
+                    <span class="opcion-contenido"><span class="opcion-letra">D</span><span class="opcion-texto">Nightwing</span></span>
                 </label>
             </div>
 
@@ -154,7 +109,15 @@ $_SESSION["error_reto3"] = "";
 
         </form>
 
-    </div>
+        <script src="validacion.js"></script>
+        <?php if ($sonido == "incorrecto"): ?>
+        <audio id="sfx" src="audio/incorrecto.mp3" preload="auto"></audio>
+        <script>document.addEventListener("DOMContentLoaded",function(){document.getElementById("sfx").play();});</script>
+        <?php elseif ($sonido == "correcto"): ?>
+        <audio id="sfx" src="audio/correcto.mp3" preload="auto"></audio>
+        <script>document.addEventListener("DOMContentLoaded",function(){document.getElementById("sfx").play();});</script>
+        <?php endif; ?>
 
+    </div>
 </body>
 </html>

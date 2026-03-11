@@ -1,7 +1,9 @@
 <?php
+// arrancar sesión y leer mensajes anteriores (error y sonido)
 session_start();
 $error = isset($_SESSION["error_reto1"]) ? $_SESSION["error_reto1"] : "";
 $sonido = isset($_SESSION["sonido_reto1"]) ? $_SESSION["sonido_reto1"] : "";
+// borrar mensajes para evitar que reaparezcan en la siguiente carga
 $_SESSION["error_reto1"] = "";
 $_SESSION["sonido_reto1"] = "";
 ?>
@@ -30,7 +32,7 @@ $_SESSION["sonido_reto1"] = "";
         <span class="paso">4</span>
     </div>
 
-    <div id="contenido">
+    <div id="contenido"> <!-- contenido del reto 1: imagen, acertijo y formulario -->
 
         <div class="imagen-placeholder">
             <img src="./img/imgBatman1.jpg" alt="Imagen de Batman reto 1">

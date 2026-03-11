@@ -1,8 +1,10 @@
 <?php
+// proteger el acceso y mostrar mensajes temporales
 session_start();
 if (!isset($_SESSION["reto2"])) { header("Location: reto2.php"); exit(); }
 $error = isset($_SESSION["error_reto3"]) ? $_SESSION["error_reto3"] : "";
 $sonido = isset($_SESSION["sonido_reto3"]) ? $_SESSION["sonido_reto3"] : "";
+// reiniciar los valores de sesión para la próxima carga
 $_SESSION["error_reto3"] = "";
 $_SESSION["sonido_reto3"] = "";
 ?>
@@ -31,7 +33,7 @@ $_SESSION["sonido_reto3"] = "";
         <span class="paso">4</span>
     </div>
 
-    <div id="contenido">
+    <div id="contenido"> <!-- contenido del reto 3: imagen, acertijo y formulario -->
 
         <div class="imagen-placeholder">
             <img src="./img/imgBatman3.jpg" alt="Imagen de Batman reto 3">

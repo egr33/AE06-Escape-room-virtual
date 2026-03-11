@@ -1,4 +1,5 @@
 <?php
+// mostrar pantalla de finalización sólo si se completó el reto 4
 session_start();
 if (!isset($_SESSION["reto4"])) { header("Location: reto4.php"); exit(); }
 ?>
@@ -20,7 +21,7 @@ if (!isset($_SESSION["reto4"])) { header("Location: reto4.php"); exit(); }
         <div class="titulo-site">ESCAPE ROOM BATMAN</div>
     </div>
 
-    <div id="contenido">
+    <div id="contenido"> <!-- pantalla de finalización con mensaje y botón -->
 
         <div class="imagen-placeholder">
             <img src="./img/favicon.png" alt="Imagen logo Batman">

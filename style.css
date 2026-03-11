@@ -1,0 +1,580 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background-color: #0a0a0a;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 16px;
+    color: #ffffff;
+    line-height: 1.6;
+    font-weight: 500;
+}
+
+#cabecera {
+    background-color: #111111;
+    border-bottom: 3px solid #f5c518;
+    padding: 18px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#cabecera .titulo-site {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 32px;
+    color: #f5c518;
+    letter-spacing: 6px;
+}
+
+#cabecera .estado {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 13px;
+    color:  #8d8d8d;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+#barra-progreso {
+    background-color: #111111;
+    padding: 12px 30px;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    border-bottom: 1px solid #222222;
+}
+
+.paso {
+    padding: 4px 16px;
+    font-family: 'Share Tech Mono', monospace;
+    border: 1px solid #333;
+    color: #444;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.paso.activo {
+    border-color: #f5c518;
+    color: #f5c518;
+    background-color: #1a1500;
+}
+
+.paso.completado {
+    background-color: #1a1a1a;
+    border-color: #444;
+    color: #666;
+}
+
+#contenido {
+    padding: 30px;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.imagen-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    min-height: 200px;
+    padding: 40px;
+    margin-bottom: 30px;
+    gap: 8px;
+}
+
+.imagen-placeholder .placeholder-icono {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 48px;
+    color: var#f5c518;
+    opacity: 0.3;
+}
+
+.imagen-placeholder img {
+    max-width: 100%;
+    max-height: 340px;
+    object-fit: contain;
+    display: block;
+}
+
+.texto-intro {
+    margin-bottom: 30px;
+    padding: 24px;
+    background-color: #111111;
+    border-left: 4px solid #f5c518;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 17px;
+    font-weight: 500;
+    color: #ccc;
+    line-height: 1.85;
+}
+
+.texto-intro strong {
+    color: #f5c518;
+    font-style: normal;
+    font-weight: 700;
+}
+
+#acertijo-box {
+    background-color: #111111;
+    border: 1px solid #2a2a2a;
+    border-top: 3px solid #f5c518;
+    padding: 28px;
+    margin-bottom: 30px;
+}
+
+#acertijo-box p {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 17px;
+    font-weight: 500;
+    color: #dddddd;
+    line-height: 1.9;
+}
+
+.pregunta-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 12px;
+    color:  #f5c518;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    display: block;
+}
+
+.opciones-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 26px;
+}
+
+.opcion input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.opcion-contenido {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 18px;
+    border: 1px solid #2a2a2a;
+    background-color: #111111;
+    min-height: 54px;
+    cursor: pointer;
+    transition: border-color 0.15s, background-color 0.15s;
+}
+
+#carrusel-batman {
+    max-width: 600px;
+    margin: 0 auto 20px auto;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+#carrusel-batman img {
+    max-height: 350px;
+    object-fit: cover;
+}
+
+.opcion-letra {
+    min-width: 20px;
+    font-family: 'Bebas Neue', cursive;
+    font-size: 22px;
+    color: #555;
+    transition: color 0.15s;
+}
+
+.opcion-texto {
+    color: #aaa;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.3;
+    transition: color 0.15s;
+}
+
+.opcion-contenido:hover {
+    background-color: #1e1e1e;
+    border-color: #444;
+}
+
+.opcion input[type="radio"]:checked + .opcion-contenido {
+    border-color: #f5c518;
+    background-color: #1a1500;
+}
+
+.opcion input[type="radio"]:checked + .opcion-contenido .opcion-letra {
+    color: #f5c518;
+}
+
+.opcion input[type="radio"]:checked + .opcion-contenido .opcion-texto {
+    color: #ffffff;
+}
+
+.error-terminal {
+    padding: 12px 16px;
+    margin-bottom: 20px;
+    font-size: 13px;
+    letter-spacing: 1px;
+    border: 1px solid #c00;
+    background-color: #1a0000;
+    color: #f44;
+}
+
+.boton-enviar {
+    width: 100%;
+    margin-top: 10px;
+    padding: 16px;
+    background-color: #f5c518;
+    border: none;
+    color: #000;
+    font-family: 'Bebas Neue', cursive;
+    font-size: 20px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 0.15s;
+    display: block;
+}
+
+.boton-enviar:hover {
+    background-color: #ffd740;
+}
+
+.boton-iniciar {
+    padding: 14px 40px;
+    margin-top: 20px;
+    background-color: #f5c518;
+    border: none;
+    color: #000;
+    font-family: 'Bebas Neue', cursive;
+    font-size: 20px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    display: inline-block;
+    transition: background-color 0.15s;
+}
+
+.logo-batman {
+    height: 60px;
+    width: auto;
+}
+
+.boton-iniciar:hover {
+    background-color: #ffd740;
+}
+
+#final-contenido {
+    text-align: center;
+    padding: 50px 20px;
+}
+
+#final-contenido .mensaje-final {
+    margin-bottom: 30px;
+    font-family: 'Bebas Neue', cursive;
+    font-size: 60px;
+    letter-spacing: 8px;
+    color: #f5c518;
+}
+
+#final-contenido .texto-intro {
+    text-align: left;
+    margin-top: 30px;
+}
+
+.separador {
+    margin: 24px 0;
+    border-top: 1px solid #1f1f1f;
+}
+
+@media (max-width: 600px) {
+    #cabecera {
+        padding: 14px 16px;
+    }
+    #cabecera .titulo-site {
+        font-size: 24px;
+    }
+    #contenido {
+        padding: 16px;
+    }
+    .opciones-grid {
+        grid-template-columns: 1fr;
+    }
+    #final-contenido .mensaje-final {
+        font-size: 40px;
+    }
+    #barra-progreso {
+        padding: 10px 16px;
+    }
+}
+
+/* ========================================
+   NUEVOS TIPOS DE PREGUNTAS - v8
+   ======================================== */
+
+/* Badge de tipo de pregunta */
+.tipo-badge {
+    display: inline-block;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #555;
+    border: 1px solid #222;
+    padding: 2px 10px;
+    margin-bottom: 14px;
+    background-color: #0d0d0d;
+}
+
+/* Verdadero / Falso */
+.opciones-grid--dos {
+    grid-template-columns: 1fr 1fr;
+}
+
+.opcion--vf .opcion-contenido--vf {
+    justify-content: center;
+    text-align: center;
+    flex-direction: column;
+    gap: 8px;
+    padding: 20px;
+    min-height: 80px;
+}
+
+.opcion-contenido--verdadero {
+    border-color: #1a3a1a !important;
+}
+
+.opcion-contenido--falso {
+    border-color: #3a1a1a !important;
+}
+
+.opcion--vf input[type="radio"]:checked + .opcion-contenido--verdadero {
+    border-color: #4caf50 !important;
+    background-color: #0a1a0a !important;
+}
+
+.opcion--vf input[type="radio"]:checked + .opcion-contenido--falso {
+    border-color: #f44 !important;
+    background-color: #1a0a0a !important;
+}
+
+.opcion--vf input[type="radio"]:checked + .opcion-contenido--verdadero .opcion-letra,
+.opcion--vf input[type="radio"]:checked + .opcion-contenido--verdadero .opcion-texto {
+    color: #4caf50 !important;
+}
+
+.opcion--vf input[type="radio"]:checked + .opcion-contenido--falso .opcion-letra,
+.opcion--vf input[type="radio"]:checked + .opcion-contenido--falso .opcion-texto {
+    color: #f44 !important;
+}
+
+.vf-icono {
+    font-size: 28px;
+    line-height: 1;
+    color: #444;
+    transition: color 0.15s;
+}
+
+/* Select desplegable */
+.select-wrapper {
+    position: relative;
+    margin-bottom: 26px;
+}
+
+.select-custom {
+    width: 100%;
+    padding: 14px 40px 14px 18px;
+    background-color: #111111;
+    border: 1px solid #2a2a2a;
+    color: #aaa;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+    transition: border-color 0.15s;
+    outline: none;
+}
+
+.select-custom:focus {
+    border-color: #f5c518;
+    color: #fff;
+}
+
+.select-custom option {
+    background-color: #111;
+    color: #fff;
+}
+
+.select-arrow {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #555;
+    font-size: 12px;
+    pointer-events: none;
+    font-family: 'Share Tech Mono', monospace;
+}
+
+/* Tarjetas de selección */
+.tarjetas-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 26px;
+}
+
+.tarjeta input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.tarjeta-contenido {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 20px 14px;
+    border: 1px solid #2a2a2a;
+    background-color: #111111;
+    cursor: pointer;
+    transition: border-color 0.15s, background-color 0.15s;
+    min-height: 110px;
+    text-align: center;
+}
+
+.tarjeta-contenido:hover {
+    background-color: #1e1e1e;
+    border-color: #444;
+}
+
+.tarjeta input[type="radio"]:checked + .tarjeta-contenido {
+    border-color: #f5c518;
+    background-color: #1a1500;
+}
+
+.tarjeta-icono {
+    font-size: 28px;
+    line-height: 1;
+}
+
+.tarjeta-nombre {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 18px;
+    color: #aaa;
+    letter-spacing: 2px;
+    transition: color 0.15s;
+}
+
+.tarjeta-desc {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    color: #444;
+    letter-spacing: 1px;
+    transition: color 0.15s;
+}
+
+.tarjeta input[type="radio"]:checked + .tarjeta-contenido .tarjeta-nombre {
+    color: #f5c518;
+}
+
+.tarjeta input[type="radio"]:checked + .tarjeta-contenido .tarjeta-desc {
+    color: #888;
+}
+
+/* Input de texto libre */
+.input-texto-wrapper {
+    position: relative;
+    margin-bottom: 26px;
+}
+
+.input-texto {
+    width: 100%;
+    padding: 16px 18px;
+    background-color: #111111;
+    border: 1px solid #2a2a2a;
+    color: #fff;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.15s;
+    letter-spacing: 1px;
+}
+
+.input-texto::placeholder {
+    color: #333;
+    font-family: 'Share Tech Mono', monospace;
+}
+
+.input-texto:focus {
+    border-color: #f5c518;
+    background-color: #0f0e00;
+}
+
+.input-cursor {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #f5c518;
+    font-size: 18px;
+    pointer-events: none;
+    animation: parpadeo 1s step-end infinite;
+}
+
+@keyframes parpadeo {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+@media (max-width: 600px) {
+    .tarjetas-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+    .opciones-grid--dos {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* Respuesta correcta visible encima de cada pregunta */
+.respuesta-correcta {
+    display: inline-block;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #f5c518;
+    opacity: 0.55;
+    margin-bottom: 12px;
+    margin-top: -4px;
+}
+
+/* Ocultar tipo-badge (ya no se usa) */
+.tipo-badge {
+    display: none;
+}
+
+/* Spans que reemplazan divs dentro de label (fix validación HTML) */
+span.opcion-contenido,
+span.tarjeta-contenido {
+    display: flex;
+}
+span.tarjeta-contenido {
+    flex-direction: column;
+}
+span.tarjeta-icono,
+span.tarjeta-nombre,
+span.tarjeta-desc {
+    display: block;
+}

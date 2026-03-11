@@ -1,8 +1,10 @@
 <?php
+// sólo permitir ver el reto final tras completar el anterior
 session_start();
 if (!isset($_SESSION["reto3"])) { header("Location: reto3.php"); exit(); }
 $error = isset($_SESSION["error_reto4"]) ? $_SESSION["error_reto4"] : "";
 $sonido = isset($_SESSION["sonido_reto4"]) ? $_SESSION["sonido_reto4"] : "";
+// limpiar mensajes
 $_SESSION["error_reto4"] = "";
 $_SESSION["sonido_reto4"] = "";
 ?>
@@ -31,7 +33,7 @@ $_SESSION["sonido_reto4"] = "";
         <span class="paso activo">4</span>
     </div>
 
-    <div id="contenido">
+    <div id="contenido"> <!-- contenido del reto 4: imagen, acertijo y formulario final -->
 
         <div class="imagen-placeholder">
             <img src="./img/imgBatman4.jpg" alt="Imagen de Batman reto 4">

@@ -1,8 +1,10 @@
 <?php
+// comprobar que el jugador completó el reto anterior
 session_start();
 if (!isset($_SESSION["reto1"])) { header("Location: reto1.php"); exit(); }
 $error = isset($_SESSION["error_reto2"]) ? $_SESSION["error_reto2"] : "";
 $sonido = isset($_SESSION["sonido_reto2"]) ? $_SESSION["sonido_reto2"] : "";
+// limpiar mensajes antiguos
 $_SESSION["error_reto2"] = "";
 $_SESSION["sonido_reto2"] = "";
 ?>
@@ -31,7 +33,7 @@ $_SESSION["sonido_reto2"] = "";
         <span class="paso">4</span>
     </div>
 
-    <div id="contenido">
+    <div id="contenido"> <!-- contenido del reto 2: imagen, acertijo y formulario -->
 
         <div class="imagen-placeholder">
             <img src="./img/imgBatman2.jpg" alt="Imagen de Batman reto 2">
